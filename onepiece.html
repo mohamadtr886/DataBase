@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE PIECE — דמויות</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #f5c518;
+      --gold2: #e8a800;
+      --red: #c0392b;
+      --navy: #0a0e1a;
+      --navy2: #10152a;
+      --teal: #00c9a7;
+      --white: #f0eada;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── WAVES BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(0,201,167,.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(245,197,24,.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(192,57,43,.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 60px 20px 40px;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      display: inline-block;
+      position: relative;
+    }
+
+    .logo-wrap::before,
+    .logo-wrap::after {
+      content: '⚓';
+      font-size: 2rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: .45;
+    }
+    .logo-wrap::before { right: calc(100% + 18px); }
+    .logo-wrap::after  { left:  calc(100% + 18px); }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffd700 0%, #f5c518 30%, #fff5b0 50%, #f5c518 70%, #c8860a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      letter-spacing: .06em;
+      filter: drop-shadow(0 0 24px rgba(245,197,24,.55));
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(245,197,24,.5)); }
+      50%       { filter: drop-shadow(0 0 40px rgba(245,197,24,.9)); }
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1rem;
+      letter-spacing: .25em;
+      color: var(--teal);
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .divider-icon { font-size: 1.4rem; }
+
+    /* ─── GRID ─── */
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.02) 100%);
+      border: 1px solid rgba(245,197,24,.18);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 30px var(--accent, rgba(245,197,24,.25));
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      background: linear-gradient(160deg, rgba(255,255,255,.12), transparent) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .card:hover::after { opacity: 1; }
+
+    /* top colored bar */
+    .card-bar {
+      height: 5px;
+      width: 100%;
+      background: var(--accent, linear-gradient(90deg, var(--gold), var(--teal)));
+    }
+
+    /* avatar circle */
+    .card-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 28px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: rgba(255,255,255,.07);
+      border: 2px solid rgba(245,197,24,.3);
+      box-shadow: 0 0 20px rgba(0,0,0,.4);
+      transition: transform .35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .card:hover .card-avatar { transform: scale(1.08); }
+
+    /* rank badge */
+    .badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--accent, var(--gold));
+      color: var(--navy);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 3px 10px;
+      border-radius: 30px;
+      text-transform: uppercase;
+    }
+
+    .card-body { padding: 18px 22px 26px; text-align: center; }
+
+    .card-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .card-alias {
+      font-size: .82rem;
+      color: var(--teal);
+      letter-spacing: .1em;
+      margin-bottom: 14px;
+      opacity: .85;
+    }
+
+    .card-desc {
+      font-size: .87rem;
+      line-height: 1.65;
+      color: rgba(240,234,218,.72);
+      margin-bottom: 18px;
+    }
+
+    /* stats */
+    .stats { display: flex; flex-direction: column; gap: 8px; }
+
+    .stat { display: flex; align-items: center; gap: 8px; font-size: .78rem; }
+
+    .stat-label {
+      width: 62px;
+      text-align: right;
+      color: rgba(255,255,255,.5);
+      flex-shrink: 0;
+      font-size: .73rem;
+      letter-spacing: .05em;
+    }
+
+    .stat-bar {
+      flex: 1;
+      height: 5px;
+      background: rgba(255,255,255,.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent, var(--gold)), #fff8);
+      width: 0;
+      transition: width 1s cubic-bezier(.25,.8,.25,1) .2s;
+    }
+
+    .card:hover .stat-fill { width: var(--val) !important; }
+
+    .stat-val {
+      width: 32px;
+      text-align: left;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* fruit tag */
+    .fruit-tag {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(245,197,24,.25);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: .76rem;
+      color: rgba(240,234,218,.7);
+      letter-spacing: .06em;
+    }
+    .fruit-tag span { color: var(--gold); font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid rgba(245,197,24,.12);
+      font-size: .8rem;
+      color: rgba(255,255,255,.25);
+      letter-spacing: .1em;
+    }
+
+    /* ─── FLOATING PARTICLES ─── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .p {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: .35; }
+      90%  { opacity: .15; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .card { opacity: 0; transform: translateY(40px); }
+    .card.visible { animation: reveal .6s ease forwards; }
+    @keyframes reveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<header>
+  <div class="logo-wrap">
+    <h1>ONE PIECE</h1>
+  </div>
+  <p class="subtitle">ארבא — Straw Hat Pirates — דמויות</p>
+</header>
+
+<div class="divider"><span class="divider-icon">☠️</span></div>
+
+<main class="grid" id="grid"></main>
+
+<footer>© 2024 &nbsp;·&nbsp; One Piece © Eiichiro Oda / Shueisha</footer>
+
+<script>
+const characters = [
+  {
+    name: "Monkey D. Luffy",
+    alias: "ראש הכנופיה • קפיטן",
+    badge: "קפיטן",
+    emoji: "🍖",
+    accentColor: "#e63946",
+    desc: "חולם להיות מלך הפיראטים. אכל את פרי גומי-גומי, גופו גמיש כגומי. כוחו הגדול ביותר הוא יכולתו לגרום לאנשים ללכת אחריו.",
+    fruit: "Gomu Gomu no Mi",
+    stats: { כוח: 97, מהירות: 88, סיבולת: 95, אינטליגנציה: 55 }
+  },
+  {
+    name: "Roronoa Zoro",
+    alias: "ציד הראשים • חרבות שלוש",
+    badge: "סגן קפיטן",
+    emoji: "⚔️",
+    accentColor: "#2ecc71",
+    desc: "חרבן הטוב בעולם — אלא שאינו כזה עדיין. משתמש בשלוש חרבות בו-זמנית, כולל אחת בין שיניו. נדיר לו שהוא מוצא את הדרך.",
+    fruit: "ללא פרי שד",
+    stats: { כוח: 96, מהירות: 85, סיבולת: 94, אינטליגנציה: 70 }
+  },
+  {
+    name: "Nami",
+    alias: "הנווטת • גנבת לבבות",
+    badge: "נווטת",
+    emoji: "🗺️",
+    accentColor: "#f39c12",
+    desc: "גאון גיאוגרפי שחולמת על מפת העולם כולו. שולטת במזג האוויר בעזרת ה-Clima-Tact. חכמת כסף מרשימה.",
+    fruit: "ללא פרי שד",
+    stats: { כוח: 45, מהירות: 80, סיבולת: 60, אינטליגנציה: 95 }
+  },
+  {
+    name: "Usopp",
+    alias: "הקלע • נסיך הים",
+    badge: "קלע",
+    emoji: "🎯",
+    accentColor: "#e67e22",
+    desc: "שקרן ענק שהפך לגיבור אמיתי. מדויק להפליא בקליעה. בנו של יסופ הלוחם האגדי.",
+    fruit: "ללא פרי שד",
+    stats: { כוח: 50, מהירות: 72, סיבולת: 58, אינטליגנציה: 80 }
+  },
+  {
+    name: "Vinsmoke Sanji",
+    alias: "השף • רגל שחורה",
+    badge: "שף",
+    emoji: "🔥",
+    accentColor: "#3498db",
+    desc: "שף מוכשר שלעולם לא ישתמש בידיו לקרב — אלא ברגליו בלבד. אש ה-Ifrit Jambe שלו שורפת את כל יריביו.",
+    fruit: "ללא פרי שד",
+    stats: { כוח: 94, מהירות: 95, סיבולת: 88, אינטליגנציה: 82 }
+  },
+  {
+    name: "Tony Tony Chopper",
+    alias: "הרופא • כובע כחול",
+    badge: "רופא",
+    emoji: "🍬",
+    accentColor: "#9b59b6",
+    desc: "איל קטן שאכל פרי אנושי. רופא מבריק שחולם לרפא כל מחלה. שבע צורות טרנספורמציה.",
+    fruit: "Hito Hito no Mi",
+    stats: { כוח: 75, מהירות: 68, סיבולת: 70, אינטליגנציה: 90 }
+  },
+  {
+    name: "Nico Robin",
+    alias: "ילדת השטן • פרחת השמש",
+    badge: "ארכיאולוגית",
+    emoji: "📚",
+    accentColor: "#1abc9c",
+    desc: "האדם היחיד שיכול לקרוא את ה-Poneglyph. שולטת ב-Hana Hana — מסוגלת להצמיח גפיים בכל מקום.",
+    fruit: "Hana Hana no Mi",
+    stats: { כוח: 82, מהירות: 78, סיבולת: 75, אינטליגנציה: 99 }
+  },
+  {
+    name: "Franky",
+    alias: "האיש הגנרי • צ'ופפאר",
+    badge: "נגר",
+    emoji: "🔧",
+    accentColor: "#16a085",
+    desc: "סייבורג שבנה את עצמו. נגר המפרסת — בנה את ה-Thousand Sunny. מלא קולה וגאווה.",
+    fruit: "ללא פרי שד",
+    stats: { כוח: 90, מהירות: 65, סיבולת: 93, אינטליגנציה: 85 }
+  },
+  {
+    name: "Brook",
+    alias: "הנשמה המוזיקאית • יומי",
+    badge: "מוזיקאי",
+    emoji: "🎸",
+    accentColor: "#8e44ad",
+    desc: "שלד חי שאכל פרי הנשמה. נגן ויולין אגדי. יכול להוציא את נשמתו מגופו ולהפעיל קסמים.",
+    fruit: "Yomi Yomi no Mi",
+    stats: { כוח: 83, מהירות: 90, סיבולת: 77, אינטליגנציה: 78 }
+  },
+  {
+    name: "Jinbe",
+    alias: "אביר הים • דג לוחם",
+    badge: "טייס",
+    emoji: "🐋",
+    accentColor: "#2980b9",
+    desc: "אדם-דג מוכשר לוחם. בקיא ב-Fish-Man Karate. לשעבר אחד מה-Shichibukai.",
+    fruit: "ללא פרי שד",
+    stats: { כוח: 93, מהירות: 80, סיבולת: 92, אינטליגנציה: 88 }
+  }
+];
+
+const statLabels = Object.keys(characters[0].stats);
+
+function buildCard(c, i) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.setProperty('--accent', c.accentColor);
+  card.style.animationDelay = `${i * 0.07}s`;
+
+  const statsHTML = Object.entries(c.stats).map(([k, v]) => `
+    <div class="stat">
+      <span class="stat-label">${k}</span>
+      <div class="stat-bar"><div class="stat-fill" style="--val:${v}%; background:linear-gradient(90deg,${c.accentColor},#fff6)"></div></div>
+      <span class="stat-val">${v}</span>
+    </div>`).join('');
+
+  card.innerHTML = `
+    <div class="card-bar" style="background:linear-gradient(90deg,${c.accentColor},${c.accentColor}88)"></div>
+    <span class="badge" style="background:${c.accentColor};color:#fff">${c.badge}</span>
+    <div class="card-avatar">
+      <span style="font-size:3rem">${c.emoji}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-name">${c.name}</div>
+      <div class="card-alias">${c.alias}</div>
+      <p class="card-desc">${c.desc}</p>
+      <div class="stats">${statsHTML}</div>
+      <div class="fruit-tag">פרי שד: <span>${c.fruit}</span></div>
+    </div>`;
+
+  return card;
+}
+
+// Render cards
+const grid = document.getElementById('grid');
+characters.forEach((c, i) => grid.appendChild(buildCard(c, i)));
+
+// Intersection observer for reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.card').forEach(c => observer.observe(c));
+
+// Floating particles
+const pc = document.getElementById('particles');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'p';
+  const size = Math.random() * 5 + 2;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*18+12}s;
+    animation-delay:${Math.random()*15}s;
+    background:${['#f5c518','#00c9a7','#e63946'][Math.floor(Math.random()*3)]};
+    filter:blur(${size > 5 ? 1 : 0}px);
+  `;
+  pc.appendChild(p);
+}
+</script>
+</body>
+</html>
